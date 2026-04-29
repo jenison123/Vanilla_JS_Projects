@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Поток — лента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Syne:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к ленте</a>
+    <div class="app" data-app>
+      <header class="top-bar" aria-label="Верхняя панель">
+        <div class="top-bar__inner">
+          <a class="logo" href="#" aria-current="page">
+            <span class="logo__mark" aria-hidden="true">◇</span>
+            <span class="logo__text">Поток</span>
+          </a>
+          <nav class="top-nav" aria-label="Основное меню">
+            <a class="top-nav__link is-active" href="#">Главная</a>
+            <a class="top-nav__link" href="#explore">Обзор</a>
+            <a class="top-nav__link" href="#bookmarks">Закладки</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="rail rail--left" aria-label="Навигация">
+          <nav class="side-nav">
+            <a class="side-nav__item is-active" href="#">
+              <span class="side-nav__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </span>
+              <span class="side-nav__label">Главная</span>
+            </a>
+            <a class="side-nav__item" href="#explore">
+              <span class="side-nav__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </span>
+              <span class="side-nav__label">Обзор</span>
+            </a>
+            <a class="side-nav__item" href="#notifications">
+              <span class="side-nav__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </span>
+              <span class="side-nav__label">Уведомления</span>
+            </a>
+            <a class="side-nav__item" href="#profile">
+              <span class="side-nav__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <span class="side-nav__label">Профиль</span>
+            </a>
+          </nav>
+          <button type="button" class="btn btn--primary side-nav__cta">Опубликовать</button>
+        </aside>
+
+        <main class="feed-column" id="main-content">
+          <section class="compose" aria-label="Черновик записи">
+            <div class="compose__avatar" aria-hidden="true">Я</div>
+            <div class="compose__body">
+              <label class="visually-hidden" for="compose-input">Текст записи</label>
+              <textarea
+                id="compose-input"
+                class="compose__input"
+                rows="2"
+                maxlength="280"
+                placeholder="Что нового?…"
+                disabled
+              ></textarea>
+              <div class="compose__toolbar">
+                <button type="button" class="btn btn--primary btn--sm" disabled>Отправить</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="feed" aria-label="Лента записей">
+            <header class="feed__header">
+              <h1 class="feed__title">Главная</h1>
+              <p class="feed__subtitle">Свежие публикации</p>
+            </header>
+
+            <div class="feed__state feed__state--loading" data-state="loading" role="status">
+              <div class="skeleton-list" aria-hidden="true">
+                <div class="skeleton skeleton--post"></div>
+                <div class="skeleton skeleton--post"></div>
+                <div class="skeleton skeleton--post"></div>
+              </div>
+              <span class="visually-hidden">Загрузка ленты…</span>
+            </div>
+
+            <div class="feed__state feed__state--error is-hidden" data-state="error" role="alert">
+              <p class="feed__error-title">Не удалось загрузить ленту</p>
+              <p class="feed__error-text" data-error-message></p>
+              <button type="button" class="btn btn--outline" data-retry>Повторить</button>
+            </div>
+
+            <ol class="tweet-list is-hidden" data-state="content" data-tweet-list></ol>
+          </section>
+        </main>
+
+        <aside class="rail rail--right" aria-label="Виджеты">
+          <div class="widget widget--search">
+            <label class="visually-hidden" for="search-q">Поиск</label>
+            <input
+              id="search-q"
+              class="widget__input"
+              type="search"
+              name="q"
+              autocomplete="off"
+              placeholder="Поиск в Потоке…"
+              disabled
+            />
+          </div>
+          <section class="widget">
+            <h2 class="widget__title">Актуальное</h2>
+            <ul class="trend-list">
+              <li><span class="trend-list__topic">#VanillaJS</span><span class="trend-list__meta">Сообщество</span></li>
+              <li><span class="trend-list__topic">#Фронтенд</span><span class="trend-list__meta">Обсуждения</span></li>
+              <li><span class="trend-list__topic">#Fetch</span><span class="trend-list__meta">Сеть в браузере</span></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <nav class="mobile-tabbar" aria-label="Нижняя навигация">
+        <a class="mobile-tabbar__item is-active" href="#">Главная</a>
+        <a class="mobile-tabbar__item" href="#explore">Обзор</a>
+        <a class="mobile-tabbar__item" href="#notifications">Уведомления</a>
+        <a class="mobile-tabbar__item" href="#profile">Профиль</a>
+      </nav>
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

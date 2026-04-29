@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>PokeAPI Battle Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к сравнению</a>
+
+    <div class="lab" data-app>
+      <header class="hero">
+        <div class="hero__chips" aria-hidden="true">
+          <span class="hero__chip">Terminal</span>
+          <span class="hero__chip">A vs B</span>
+          <span class="hero__chip">Live Data</span>
+        </div>
+        <p class="hero__eyebrow">PokeAPI Battle Lab</p>
+        <h1 class="hero__title">Сравни 2 покемонов в боевой лаборатории</h1>
+        <p class="hero__subtitle">
+          Выбери двух бойцов и сравни типы, способности и базовые статы в одном экране.
+        </p>
+      </header>
+
+      <main id="main-content" class="arena">
+        <section class="control-panel" aria-label="Панель выбора покемонов">
+          <form class="picker" data-picker-form>
+            <div class="picker__group">
+              <label class="picker__label" for="pokemon-a">Покемон A</label>
+              <input
+                id="pokemon-a"
+                name="pokemonA"
+                class="picker__input"
+                list="pokemon-options"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Например: pikachu…"
+                required
+              />
+            </div>
+
+            <div class="picker__group">
+              <label class="picker__label" for="pokemon-b">Покемон B</label>
+              <input
+                id="pokemon-b"
+                name="pokemonB"
+                class="picker__input"
+                list="pokemon-options"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Например: charizard…"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn--primary">Сравнить</button>
+          </form>
+          <datalist id="pokemon-options"></datalist>
+        </section>
+
+        <section class="status-panel">
+          <p class="status-message" data-state="idle">
+            Выберите двух разных покемонов и нажмите «Сравнить».
+          </p>
+
+          <p class="status-message is-hidden" data-state="loading" role="status" aria-live="polite">
+            Подгружаем данные из PokeAPI…
+          </p>
+
+          <div class="status-error is-hidden" data-state="error" role="alert" aria-live="polite">
+            <p class="status-error__text" data-error-message></p>
+            <button type="button" class="btn btn--ghost" data-retry>Повторить</button>
+          </div>
+        </section>
+
+        <section class="result is-hidden" data-state="result" aria-label="Результат сравнения">
+          <div class="fighters">
+            <article class="fighter-card" data-slot="a"></article>
+            <article class="fighter-card" data-slot="b"></article>
+          </div>
+
+          <article class="stats-board" aria-label="Сравнение базовых статов">
+            <h2 class="stats-board__title">Базовые статы</h2>
+            <div class="stats-board__grid" data-stats-grid></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
